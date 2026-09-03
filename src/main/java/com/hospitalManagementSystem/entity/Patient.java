@@ -5,8 +5,13 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.SourceType;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @ToString
@@ -29,11 +34,14 @@ public class Patient {
     @Enumerated(value = EnumType.STRING)
     private BloodGroupType bloodGroup;
 
-/*    @CreationTimestamp(source = SourceType.VM)
+    @CreationTimestamp(source = SourceType.VM)
     @Column(name = "created_at", nullable = false, updatable = false)
-    private LocalDateTime createdAt;*/
+    private LocalDateTime createdAt;
 
     @OneToOne
     @JoinColumn(name = "patient_insurance", unique = true)
     private Insurance insurance; // owning side
+
+    @OneToMany(mappedBy = "patient") // inverse side
+    List<Appointments> appointments = new ArrayList<>();
 }
