@@ -5,11 +5,8 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.SourceType;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 @Entity
 @ToString
@@ -35,4 +32,8 @@ public class Patient {
 /*    @CreationTimestamp(source = SourceType.VM)
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;*/
+
+    @OneToOne
+    @JoinColumn(name = "patient_insurance", unique = true)
+    private Insurance insurance; // owning side
 }
