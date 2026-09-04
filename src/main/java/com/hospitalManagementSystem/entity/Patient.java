@@ -34,12 +34,13 @@ public class Patient {
     @Enumerated(value = EnumType.STRING)
     private BloodGroupType bloodGroup;
 
-    @CreationTimestamp(source = SourceType.VM)
+/*    @CreationTimestamp(source = SourceType.VM)
     @Column(name = "created_at", nullable = false, updatable = false)
-    private LocalDateTime createdAt;
+    private LocalDateTime createdAt;*/
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "patient_insurance", unique = true)
+    @ToString.Exclude
     private Insurance insurance; // owning side
 
     @OneToMany(mappedBy = "patient") // inverse side
