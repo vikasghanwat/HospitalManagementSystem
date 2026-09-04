@@ -2,9 +2,11 @@ package com.hospitalManagementSystem;
 
 import com.hospitalManagementSystem.entity.Appointments;
 import com.hospitalManagementSystem.entity.Insurance;
+import com.hospitalManagementSystem.entity.Patient;
 import com.hospitalManagementSystem.service.AppointmentService;
 import com.hospitalManagementSystem.service.InsuranceService;
 import com.hospitalManagementSystem.service.PatientService;
+import jakarta.transaction.Transactional;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

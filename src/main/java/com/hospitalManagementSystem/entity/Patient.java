@@ -38,11 +38,11 @@ public class Patient {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;*/
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @JoinColumn(name = "patient_insurance", unique = true)
     @ToString.Exclude
     private Insurance insurance; // owning side
 
-    @OneToMany(mappedBy = "patient") // inverse side
+    @OneToMany(mappedBy = "patient", cascade = CascadeType.ALL, fetch = FetchType.EAGER) // inverse side
     List<Appointments> appointments = new ArrayList<>();
 }

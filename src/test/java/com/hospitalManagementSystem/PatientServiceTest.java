@@ -1,10 +1,13 @@
 package com.hospitalManagementSystem;
 
+import com.hospitalManagementSystem.entity.Patient;
 import com.hospitalManagementSystem.repository.PatientRepository;
 import com.hospitalManagementSystem.service.PatientService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+
+import java.util.List;
 
 @SpringBootTest
 public class PatientServiceTest {
@@ -28,6 +31,12 @@ public class PatientServiceTest {
 
         int rowsAffected = patientRepository.updatePatientNameWithId("Vikas Ghanwat", 1L);
         System.out.println(rowsAffected);*/
+
+        List<Patient> patientList = patientRepository.getAllPatientsWithAppointments();
+
+        for(var p: patientList) {
+            System.out.println(p);
+        }
     }
 
     /*this test case is used to to check persistence context behaviour*/
